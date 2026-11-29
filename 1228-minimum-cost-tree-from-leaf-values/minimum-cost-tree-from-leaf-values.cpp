@@ -37,6 +37,30 @@ public:
         return dp[left][right]= ans;
     }
 
+    int solveTab(vector<int> &arr , map<pair<int, int>,int> &maxi){
+
+        int n= arr.size();
+        vector<vector<int>> dp(n+1, vector<int>(n+1, 0));
+
+        for(int left= n-1; left>= 0; left--){
+            for(int right= left+1; right<= n-1; right++){
+                
+                int ans= INT_MAX;
+                for(int i= left; i< right; i++){
+
+                    ans= min(ans, maxi[{left, i}] * maxi[{i+1, right}] + dp[left][i]+ dp[i+1][right]);
+
+                }
+
+               dp[left][right]= ans;
+
+            }
+        }
+
+        return dp[0][n-1];
+
+    }
+
     
     int mctFromLeafValues(vector<int>& arr) {
         
@@ -53,9 +77,10 @@ public:
         int n= arr.size();
         //return solve(arr, maxi, 0, n-1);
 
-        vector<vector<int>> dp(n+1, vector<int>(n+1, -1));
-        return solveMem(arr, maxi, 0, n-1, dp);
+        //vector<vector<int>> dp(n+1, vector<int>(n+1, -1));
+        //return solveMem(arr, maxi, 0, n-1, dp);
         
+        return solveTab(arr, maxi);
 
     }
 };
