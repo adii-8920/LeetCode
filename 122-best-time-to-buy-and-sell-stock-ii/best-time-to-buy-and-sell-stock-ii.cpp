@@ -2,7 +2,8 @@ class Solution {
 public:
 
     int solve(int index, int buy, vector<int>& prices){
-
+        
+        //base case
         if(index == prices.size()){
             return 0;
         }
@@ -20,7 +21,8 @@ public:
     }
     
     int solveMem(int index, int buy, vector<int>& prices, vector<vector<int>> &dp){
-
+        
+        //base case
         if(index == prices.size()){
             return 0;
         }
