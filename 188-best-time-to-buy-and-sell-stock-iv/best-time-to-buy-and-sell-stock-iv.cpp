@@ -2,7 +2,7 @@ class Solution {
 public:
 
     //Using Part-3's Solution
-    int solveSpace(vector<int> & prices, int k){
+    int solvePart3(vector<int> & prices, int k){
         
         int n=  prices.size();
         vector<vector<int>> curr(2, vector<int>(k+1, 0));
@@ -107,13 +107,40 @@ public:
 
     }
 
+    int solveSpace(int k, vector<int>& prices){
+
+        int n= prices.size();
+        vector<int> curr(2*k+1 , 0);
+        vector<int> next(2*k+1 , 0);
+
+        for(int index= n-1; index>= 0; index--){
+            for(int operationNo= 2*k-1; operationNo>= 0; operationNo--){
+
+                int profit= 0;
+
+                if(operationNo % 2 == 0){
+                    //Buy is Allowed
+                    profit= max( (-prices[index] + next[operationNo+ 1]) , (0 + next[operationNo]) );
+                }
+                else{
+                    profit= max( (+prices[index] + next[operationNo+ 1]) , (0 + next[operationNo]) );
+                }
+
+                curr[operationNo]= profit;
+            }
+            next= curr;
+        }
+
+        return next[0];
+
+    }
 
 
 
 
     int maxProfit(int k, vector<int>& prices) {
         
-        //return solveSpace(prices, k);
+        //return solvePart3(prices, k);
 
         //return solve(0, 0, k, prices);    
 
@@ -121,6 +148,8 @@ public:
         //vector<vector<int>> dp(n, vector<int>(2*k, -1));
         //return solveMem(0, 0, k, prices, dp);
 
-        return solveTab(k, prices);
+        //return solveTab(k, prices);
+
+        return solveSpace(k, prices);
     }
 };
