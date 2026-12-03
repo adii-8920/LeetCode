@@ -51,13 +51,18 @@ public:
 
     }
 
+
+
     int maxProfit(vector<int>& prices) {
         
         //return solve(0, 1, prices, 2);
 
-        int n= prices.size();
+        int n=  prices.size();
         vector<vector<vector<int>>> dp(n, vector<vector<int>> (2, vector<int> (3, -1)));
+
         return solveMem(0, 1, prices, 2, dp);
+
+
 
 
     }
