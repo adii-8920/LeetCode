@@ -106,9 +106,51 @@ public:
         }
 
         return dp[0][0];
+    }
 
+    int solveSpace(string &a, string &b){
 
+        vector<int> curr(b.length()+1, 0);
+        vector<int> next(b.length()+1, 0);
 
+        //after analyzing base cases 
+        for(int j= 0; j< b.length(); j++){
+            next[j]= b.length()- j;
+        }
+
+        for(int i= a.length()-1 ; i>= 0; i--){
+
+            //Catch Here-> Base Case se mila ye
+            curr[b.length()]= a.length()- i;
+
+            for(int j= b.length()- 1; j>= 0; j--){
+                
+                
+                int ans= 0;
+
+                if(a[i] == b[j]){
+                    ans= next[j+1];
+                }
+                else{
+                    //insert
+                    int insertAns= 1+ curr[j+1];
+
+                    //delete
+                    int deleteAns= 1+ next[j];
+
+                    //replace
+                    int replaceAns= 1+ next[j+1];
+
+                    ans= min(insertAns, min(deleteAns, replaceAns));
+                }
+
+                curr[j]= ans;
+
+            }
+            next= curr;
+        }
+
+        return next[0];
     }
     
 
@@ -118,7 +160,9 @@ public:
         //vector<vector<int>> dp(word1.length(), vector<int> (word2.length(), -1));
         //return solveMem(word1, word2, 0, 0, dp);
 
-        return solveTab(word1, word2);
+        //return solveTab(word1, word2);
+
+        return solveSpace(word1, word2);
 
     }
 };
