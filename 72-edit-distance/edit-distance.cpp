@@ -120,11 +120,10 @@ public:
 
         for(int i= a.length()-1 ; i>= 0; i--){
 
-            //Catch Here-> Base Case se mila ye
-            curr[b.length()]= a.length()- i;
-
             for(int j= b.length()- 1; j>= 0; j--){
-                
+
+                //Catch Here-> Base Case se mila ye
+                curr[b.length()]= a.length()- i;                
                 
                 int ans= 0;
 
@@ -161,6 +160,13 @@ public:
         //return solveMem(word1, word2, 0, 0, dp);
 
         //return solveTab(word1, word2);
+
+        if(word1.length() == 0){
+            return word2.length();
+        }
+        if(word2.length() == 0){
+            return word1.length();
+        }
 
         return solveSpace(word1, word2);
 
