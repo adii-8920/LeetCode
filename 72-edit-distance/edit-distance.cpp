@@ -115,7 +115,7 @@ public:
         vector<int> curr(b.length()+1, 0);
         vector<int> next(b.length()+1, 0);
 
-
+        //after analyzing base cases 
         for(int j= 0; j< b.length(); j++){
             next[j]= b.length() - j;
         }
@@ -123,6 +123,7 @@ public:
         for(int i= a.length()-1; i>= 0; i--){
             for(int j= b.length()- 1; j>= 0; j--){
                 
+                //Catch Here-> Base Case se mila ye
                 curr[b.length()]= a.length() - i;
 
                 int ans= 0;
