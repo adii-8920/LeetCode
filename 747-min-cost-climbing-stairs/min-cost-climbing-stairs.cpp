@@ -46,6 +46,27 @@ public:
 
         dp[n] = min(dp[n-1] , dp[n-2]);
         return dp[n];
+
+
+        /*
+        Basically isme loop hum wo last stair se pehle ke liye chala rahe hain (`< n` tak) and then last stair ka answer hum generate kar rahe hain, minimum leke, aur usko return kar rahe hain?? very very shrot erpely
+        */
+    }
+
+    int solveSpace(vector<int>& cost, int n){
+
+        int prev1= cost[1];
+        int prev2= cost[0];
+        
+
+        for(int i= 2; i< n; i++){
+            int curr= cost[i] + min(prev1 , prev2);
+            prev2= prev1;
+            prev1= curr;
+        }
+
+        int ans = min(prev1 , prev2);
+        return ans;
     }
 
 
@@ -58,9 +79,11 @@ public:
 
         //vector<int> dp(n+1, -1);
         //int ans= min(solveMem(cost, n-1, dp) , solveMem(cost, n-2, dp));
-        
-          
-        return solveTab(cost, n);
+
+
+        //return solveTab(cost, n);
+
+        return solveSpace(cost, n);
 
 
     }
