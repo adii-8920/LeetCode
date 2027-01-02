@@ -60,6 +60,30 @@ int solveTab(vector<int> &nums){
 
 }
 
+int solveSpace(vector<int> &nums){
+
+    int n= nums.size();
+    int prev2= 0;
+    int prev1= nums[0];
+
+    for(int i= 1; i< n; i++){
+
+        int incl= nums[i];
+
+        if(i-2 >= 0)    
+            incl+= prev2;
+        int excl= 0 + prev1;
+
+        int curr= max(incl, excl);
+
+        prev2= prev1;
+        prev1= curr;
+    }
+
+    return prev1;
+
+}
+
     int rob(vector<int>& nums) {
         
         //int n= nums.size();
@@ -68,6 +92,7 @@ int solveTab(vector<int> &nums){
         //vector<int> dp(n+1, -1);
         //return solveMem(nums, n-1, dp);
 
-        return solveTab(nums);
+        //return solveTab(nums);
+        return solveSpace(nums);
     }
 };
